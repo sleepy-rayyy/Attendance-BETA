@@ -1,0 +1,130 @@
+:root {
+    --primary-blue: #0d6efd;
+    --light-blue: #e9ecef;
+    --gradient-blue: linear-gradient(135deg, #0d6efd, #0a58ca);
+}
+
+/* Added Anti-Copy & Anti-Long-Press Protection */
+body { 
+    background-color: #f4f7f6; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; 
+    -webkit-user-select: none; 
+    -ms-user-select: none;     
+    user-select: none;         
+    -webkit-touch-callout: none; /* Disables long-press context menu on iOS/Android */
+}
+
+/* Allow typing inside form inputs and textareas so users can still type */
+input, textarea, select {
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+.container-fluid, .container { flex: 1; }
+
+.dashboard-card { 
+    border: none; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+}
+
+.dashboard-card:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1); 
+}
+
+.bg-primary-custom { background: var(--gradient-blue); color: white; }
+.navbar-brand { font-size: 1.4rem; letter-spacing: 0.5px; }
+#excelTable th { white-space: nowrap; }
+
+/* --- Global Loading Overlay --- */
+#loader-wrapper {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(244, 247, 246, 0.95);
+    z-index: 9999;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.spinner {
+    width: 60px; height: 60px;
+    border: 6px solid #e9ecef;
+    border-top: 6px solid #0d6efd;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- SIDEBAR & LAYOUT STYLES --- */
+#wrapper { overflow-x: hidden; display: flex; min-height: 100vh; }
+
+#sidebar-wrapper {
+    min-height: 100vh; width: 260px;
+    background-color: #1e293b;
+    transition: margin .25s ease-out;
+    display: flex; flex-direction: column;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+    z-index: 1040;
+}
+
+.sidebar-heading {
+    padding: 20px; font-size: 1.25rem; color: #fff;
+    border-bottom: 1px solid #334155; letter-spacing: 1px;
+}
+
+.sidebar-link {
+    padding: 15px 25px; color: #cbd5e1;
+    text-decoration: none; display: block;
+    font-size: 1.05rem; transition: all 0.3s ease;
+}
+
+.sidebar-link i { width: 25px; }
+.sidebar-link:hover { background-color: #334155; color: #fff; }
+.sidebar-link.active {
+    background-color: var(--primary-blue); color: #fff;
+    border-left: 5px solid #60a5fa;
+}
+
+#page-content-wrapper { min-width: 100vw; display: flex; flex-direction: column; }
+.top-nav-toggle {
+    background: white; padding: 15px 25px;
+    border-bottom: 1px solid #eee; display: flex;
+    align-items: center; justify-content: space-between;
+}
+.cursor-pointer { cursor: pointer; }
+
+/* --- MOBILE RESPONSIVENESS & OVERLAY --- */
+#sidebar-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.5); z-index: 1030;
+    display: none; opacity: 0; transition: opacity 0.3s ease-in-out;
+}
+
+@media (min-width: 768px) {
+    #page-content-wrapper { min-width: 0; width: 100%; }
+    #wrapper.toggled #sidebar-wrapper { margin-left: -260px; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-card { margin-bottom: 15px; }
+    .table-responsive { border: 0; }
+    h2, h3, h4 { font-size: 1.5rem; }
+
+    #sidebar-wrapper {
+        margin-left: -260px; position: fixed;
+        height: 100%; z-index: 1040;
+        overflow-y: auto; box-shadow: none;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0; box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+    }
+    #wrapper.toggled #sidebar-overlay { display: block; opacity: 1; }
+}
